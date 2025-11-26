@@ -1,6 +1,6 @@
 # Environments
 echo "SCRIPTS_PATH=scripting" >> $GITHUB_ENV
-cd sourcemod/scripting
+cd scripting
 
 export PLUGIN_VERSION=$(sed -En '/#define PLUGIN_VERSION\W/p' tf2_another_utils.sp)
 echo "PLUGIN_VERSION<<EOF" >> $GITHUB_ENV
