@@ -1,0 +1,61 @@
+"Games"
+{
+	"tf"
+	{
+		"Signatures"
+		{
+			"CTFGameRules::PushAllPlayersAway" // string --> "merasmus_spawn"
+			{
+				"library"	"server"
+				"linux"		"@_ZN12CTFGameRules18PushAllPlayersAwayERK6VectorffiP10CUtlVectorIP9CTFPlayer10CUtlMemoryIS5_iEE"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x2C\x6A\x00"
+			}
+			"CTFPlayer::SetBlastJumpState"
+			{
+				// xref --> "rocket_jump"
+				"library"	"server"
+				"linux"		"@_ZN9CTFPlayer17SetBlastJumpStateEib"
+			}
+			"CTFPlayer::DetonateObjectOfType"
+			{
+				// unique x-ref to string "object_removed"
+				"library"	"server"
+				"linux"		"@_ZN9CTFPlayer20DetonateObjectOfTypeEiib"
+				"windows"	"\x55\x8B\xEC\x51\x53\x57\xFF\x75\x0C\x8B\xD9\xFF\x75\x08\x89\x5D\xFC\xE8\x2A\x2A\x2A\x2A\x8B\xF8"
+			}
+			"CTFPlayer::GetObjectOfType"
+			{
+				// first call in "CTFPlayer::DetonateObjectOfType"
+				"library"	"server"
+				"linux"		"@_ZNK9CTFPlayer15GetObjectOfTypeEii"
+				"windows"	"\x55\x8B\xEC\x51\x53\x8B\xC1\x56\x57\x33\xFF\x89\x45\xFC\x8B\x98\x44\x23\x00\x00"
+			}
+			"CBaseEntity::ApplyAbsVelocityImpulse"
+			{
+				"library"	"server"
+				"linux"		"@_ZN11CBaseEntity23ApplyAbsVelocityImpulseERK6Vector"
+			}
+			"CTFPlayer::ApplyAbsVelocityImpulse"
+			{
+				"library"	"server"
+				"linux"		"@_ZN9CTFPlayer23ApplyAbsVelocityImpulseERK6Vector"
+			}
+		}
+
+		"Offsets"
+		{
+			"CTFWeaponBase::Energy_GetShotCost"
+			{
+				"library"	"server"
+				"linux"		"455"
+				"windows"	"448"
+			}
+			"CBaseEntity::WorldSpaceCenter"
+			{
+				"library"	"server"
+				"linux"		"157"
+				"windows"	"156"
+			}
+		}
+	}
+}
