@@ -1,0 +1,94 @@
+name: Package
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: main
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: "contains(github.event.head_commit.message, '[')"
+    
+    steps:
+      - name: Install Checkout
+        uses: actions/checkout@v1
+      
+      - name: Install Setup SP
+        uses: rumblefrog/setup-sp@master
+        with:
+          version: '1.12.x'
+      
+      - name: Get GitHub Env
+        run: |
+          echo "PLUGIN_VERSION_REVISION<<EOF" >> $GITHUB_ENV
+          git rev-list --count HEAD >> $GITHUB_ENV
+          echo 'EOF' >> $GITHUB_ENV
+
+      - name: Install Misc
+        run: |
+          bash scripts/setup.sh
+        working-directory: ./
+      
+      - name: Full Compile
+        run: |
+          mkdir -p plugins
+          spcomp -E -O2 -v2 -i "include" -o "plugins/tf2_another_utils.smx" tf2_another_utils.sp
+        working-directory: ${{ env.SCRIPTS_PATH }}
+      
+      - name: Setup Package
+        run: bash scripts/package.sh
+      
+      - name: Package New
+        uses: montudor/action-zip@v1.0.0
+        if: "contains(github.event.head_commit.message, '[R]')"
+        with:
+          args: zip -qq -r Package-${{env.PLUGIN_VERSION}}.${{env.PLUGIN_VERSION_REVISION}}.zip Package
+      
+      - name: Release
+        uses: softprops/action-gh-release@master
+        with:
+          tag_name: ${{env.PLUGIN_VERSION}}
+          files: |
+            Package-${{env.PLUGIN_VERSION}}.${{env.PLUGIN_VERSION_REVISION}}.zip
+  
+  nonrelease:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[')"
+    
+    steps:
+      - name: Install Checkout
+        uses: actions/checkout@v1
+      
+      - name: Install Setup SP
+        uses: rumblefrog/setup-sp@master
+        with:
+          version: '1.12.x'
+      
+      - name: Get GitHub Env
+        run: |
+          echo "PLUGIN_VERSION_REVISION<<EOF" >> $GITHUB_ENV
+          git rev-list --count HEAD >> $GITHUB_ENV
+          echo 'EOF' >> $GITHUB_ENV
+      
+      - name: Install Misc
+        run: |
+          bash scripts/setup.sh
+        working-directory: ./
+      
+      - name: Full Compile
+        run: |
+          mkdir -p plugins
+          spcomp -E -O2 -v2 -i "include" -o "plugins/tf2_another_utils.smx" tf2_another_utils.sp
+        working-directory: ${{ env.SCRIPTS_PATH }}
+      
+      - name: Setup Package
+        run: bash scripts/package.sh
+      
+      - name: Upload Update
+        uses: actions/upload-artifact@master
+        with:
+          name: Package-${{env.PLUGIN_VERSION}}.${{env.PLUGIN_VERSION_REVISION}}
+          path: ./Package
