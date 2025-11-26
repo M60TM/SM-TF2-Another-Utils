@@ -6,12 +6,15 @@
 
 #include <stocksoup/functions>
 
-#define PLUGIN_VERSION "1.0.0"
+#define PLUGIN_VERSION 			"1.0"
+#define PLUGIN_VERSION_REVISION	"custom"
+#define PLUGIN_VERSION_FULL		PLUGIN_VERSION ... "." ... PLUGIN_VERSION_REVISION
+
 public Plugin myinfo = {
 	name = "TF2 Another Utils",
 	author = "Sandy",
 	description = "Another utility library plugin for Team Fortress 2.",
-	version = PLUGIN_VERSION,
+	version = PLUGIN_VERSION_FULL,
 	url = ""
 }
 
