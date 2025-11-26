@@ -4,8 +4,6 @@
 #pragma semicolon 1
 #pragma newdecls required
 
-#include <stocksoup/functions>
-
 #define PLUGIN_VERSION 			"1.0"
 #define PLUGIN_VERSION_REVISION	"custom"
 #define PLUGIN_VERSION_FULL		PLUGIN_VERSION ... "." ... PLUGIN_VERSION_REVISION
@@ -168,4 +166,29 @@ any Native_EntityApplyAbsVelocityImpulse(Handle plugin, int nParams) {
 	}
 	
 	return 0;
+}
+
+stock int GetNativeInGameClient(int param) {
+	int client = GetNativeCell(param);
+	if (client < 1 || client > MaxClients) {
+		ThrowNativeError(SP_ERROR_NATIVE, "Client index %d is not valid (param %d)", client,
+				param);
+	} else if (!IsClientInGame(client)) {
+		ThrowNativeError(SP_ERROR_NATIVE, "Client index %d is not in game (param %d)", client,
+				param);
+	}
+	return client;
+}
+
+stock int GetNativeEntity(int param, bool allowNull = false) {
+	int entity = GetNativeCell(param);
+	if (entity == INVALID_ENT_REFERENCE) {
+		if (allowNull) {
+			return INVALID_ENT_REFERENCE;
+		}
+		ThrowNativeError(SP_ERROR_NATIVE, "Entity is NULL (param %d)", param);
+	} else if (!IsValidEntity(entity)) {
+		ThrowNativeError(SP_ERROR_NATIVE, "Entity %d is invalid (param %d)", entity, param);
+	}
+	return entity;
 }

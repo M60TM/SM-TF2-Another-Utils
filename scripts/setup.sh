@@ -8,7 +8,3 @@ echo $PLUGIN_VERSION | grep -o '[0-9]*\.[0-9]*' >> $GITHUB_ENV
 echo 'EOF' >> $GITHUB_ENV
 
 sed -i -e 's/#define PLUGIN_VERSION_REVISION.*".*"/#define PLUGIN_VERSION_REVISION "'$PLUGIN_VERSION_REVISION'"/g' tf2_another_utils.sp
-
-# Install Required Includes
-cd include
-wget "https://raw.githubusercontent.com/nosoop/stocksoup/master/functions.inc"
