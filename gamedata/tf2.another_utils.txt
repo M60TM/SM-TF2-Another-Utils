@@ -8,13 +8,14 @@
 			{
 				"library"	"server"
 				"linux"		"@_ZN12CTFGameRules18PushAllPlayersAwayERK6VectorffiP10CUtlVectorIP9CTFPlayer10CUtlMemoryIS5_iEE"
-				"windows"	"\x55\x8B\xEC\x83\xEC\x2C\x6A\x00"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x34\x56\x6A\x00\x6A\x01\xFF\x75\x14\x8D\x45\xCC\xC7\x45\xCC\x00\x00\x00\x00"
 			}
 			"CTFPlayer::SetBlastJumpState"
 			{
 				// xref --> "rocket_jump"
 				"library"	"server"
 				"linux"		"@_ZN9CTFPlayer17SetBlastJumpStateEib"
+				"windows"	"\x55\x8B\xEC\x8B\x45\x08\x56\x8B\xF1\x09\x86\x8C\x21\x00\x00"
 			}
 			"CTFPlayer::DetonateObjectOfType"
 			{
@@ -28,17 +29,19 @@
 				// first call in "CTFPlayer::DetonateObjectOfType"
 				"library"	"server"
 				"linux"		"@_ZNK9CTFPlayer15GetObjectOfTypeEii"
-				"windows"	"\x55\x8B\xEC\x51\x53\x8B\xC1\x56\x57\x33\xFF\x89\x45\xFC\x8B\x98\x44\x23\x00\x00"
+				"windows"	"\x55\x8B\xEC\x51\x53\x8B\xC1\x56\x57\x33\xFF\x89\x45\xFC\x8B\x98\x4C\x23\x00\x00"
 			}
 			"CBaseEntity::ApplyAbsVelocityImpulse"
 			{
 				"library"	"server"
 				"linux"		"@_ZN11CBaseEntity23ApplyAbsVelocityImpulseERK6Vector"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x18\x56\x57\x8B\x7D\x08\x8B\xF1\xD9\x07\xD9\x05\x2A\x2A\x2A\x2A\xDF\xE9\xDD\xD8"
 			}
 			"CTFPlayer::ApplyAbsVelocityImpulse"
 			{
 				"library"	"server"
 				"linux"		"@_ZN9CTFPlayer23ApplyAbsVelocityImpulseERK6Vector"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x1C\x8B\x55\x08\x56\x8B\xF1\xC7\x45\x08\x00\x00\x80\x3F\x8B\x02"
 			}
 		}
 
